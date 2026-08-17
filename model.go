@@ -11,6 +11,13 @@ const (
 
 type ReplicaMetadata struct{ Zone, Version string }
 
+// Defaults written for acknowledgements from legacy replicas that omit the
+// metadata field, so region information is explicit rather than absent.
+const (
+	defaultZone    = "unknown"
+	defaultVersion = "unknown"
+)
+
 type Acknowledgement struct {
 	ReplicaID  string
 	Term       int64

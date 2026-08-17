@@ -28,5 +28,8 @@ func (l *AuditLog) Events() []AuditEvent {
 }
 
 func AckDetail(ack Acknowledgement) string {
+	if ack.Metadata == nil {
+		return fmt.Sprintf("offset=%d zone=unknown", ack.Offset)
+	}
 	return fmt.Sprintf("offset=%d zone=%s", ack.Offset, ack.Metadata.Zone)
 }

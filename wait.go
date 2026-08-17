@@ -9,17 +9,20 @@ func (t *Tracker) WaitForQuorum(ctx context.Context, id string, interval time.Du
 	if interval <= 0 {
 		interval = 10 * time.Millisecond
 	}
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
 	for {
-		time.Sleep(interval)
-		if err := ctx.Err(); err != nil {
-			return Round{}, err
-		}
 		round, err := t.Get(id)
 		if err != nil {
 			return Round{}, err
 		}
 		if round.Status == StatusCommitted {
 			return round, nil
+		}
+		select {
+		case <-ctx.Done():
+			return Round{}, ctx.Err()
+		case <-ticker.C:
 		}
 	}
 }

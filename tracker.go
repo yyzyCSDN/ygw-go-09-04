@@ -32,10 +32,6 @@ func (t *Tracker) AddAck(roundID string, ack Acknowledgement) (Round, error) {
 	if !ok {
 		return Round{}, fmt.Errorf("%w: %s", ErrRoundNotFound, roundID)
 	}
-	if ack.Offset > round.HighestOffset {
-		round.HighestOffset = ack.Offset
-		t.rounds[roundID] = cloneRound(round)
-	}
 	if ack.Term != round.Term {
 		return Round{}, fmt.Errorf("%w: got %d want %d", ErrTermMismatch, ack.Term, round.Term)
 	}

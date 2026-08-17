@@ -37,7 +37,7 @@ func (t *Tracker) AddAck(roundID string, ack Acknowledgement) (Round, error) {
 	}
 	for index, existing := range round.Acks {
 		if existing.ReplicaID == ack.ReplicaID {
-			if ack.Offset > existing.Offset {
+			if ack.Offset < existing.Offset {
 				return Round{}, fmt.Errorf("%w: %s", ErrOffsetRegression, ack.ReplicaID)
 			}
 			round.Acks[index] = cloneAck(ack)
